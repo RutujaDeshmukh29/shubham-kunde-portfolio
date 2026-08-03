@@ -55,8 +55,8 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Profile Avatar & Name */}
-            <div className="flex items-center gap-4">
-              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border-2 border-emerald-500 shadow-lg shadow-emerald-950/80 group shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="relative w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-xl overflow-hidden border-2 border-emerald-500 shadow-xl shadow-emerald-950/80 group shrink-0">
                 <Image
                   src={SHUBHAM_PROFILE.photoUrl}
                   alt={SHUBHAM_PROFILE.name}
