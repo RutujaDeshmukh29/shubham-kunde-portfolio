@@ -59,13 +59,23 @@ export const Navbar: React.FC = () => {
             <span className="text-emerald-300 font-semibold">AVAILABLE FOR HIRE</span>
           </div>
 
-          {/* Sound Toggle */}
+          {/* Sound Toggle with Audio FX Label */}
           <button
             onClick={toggleSound}
-            title={isMuted ? 'Unmute Cyber Audio' : 'Mute Cyber Audio'}
-            className="p-2 rounded bg-slate-900 border border-emerald-900 text-slate-300 hover:text-amber-400 hover:border-amber-500/50 transition-colors"
+            title={isMuted ? 'Unmute Terminal Audio FX' : 'Mute Terminal Audio FX'}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-slate-900 border border-emerald-900 text-slate-300 hover:text-amber-400 hover:border-amber-500/50 transition-colors font-mono text-xs"
           >
-            {isMuted ? <VolumeX className="w-4 h-4 text-slate-500" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
+            {isMuted ? (
+              <>
+                <VolumeX className="w-3.5 h-3.5 text-slate-500" />
+                <span className="text-[10px] text-slate-400">AUDIO: OFF</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[10px] text-emerald-400 font-bold">AUDIO: ON</span>
+              </>
+            )}
           </button>
 
           {/* Resume Download CTA */}

@@ -3,13 +3,21 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { SHUBHAM_PROFILE } from '@/data/profile';
-import { Mail, Phone, MapPin, Send, Sparkles, Terminal } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Sparkles, Terminal, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { soundFx } from '@/lib/audio';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(SHUBHAM_PROFILE.email);
+    setCopied(true);
+    soundFx.playCommandSubmit();
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,14 +28,26 @@ export const ContactSection: React.FC = () => {
 
     try {
       confetti({
-        particleCount: 80,
-        spread: 70,
+        particleCount: 90,
+        spread: 80,
         origin: { y: 0.7 },
         colors: ['#10b981', '#f59e0b', '#06b6d4'],
       });
     } catch {
       // Ignore confetti fallback
     }
+
+    // Trigger pre-filled mailto action to send email directly to Shubham!
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nSender Email: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    const mailtoUrl = `mailto:${SHUBHAM_PROFILE.email}?subject=${subject}&body=${body}`;
+
+    // Open mail app
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, 600);
   };
 
   return (
@@ -49,18 +69,29 @@ export const ContactSection: React.FC = () => {
             </p>
 
             <div className="space-y-4 font-mono text-xs sm:text-sm">
-              <a
-                href={`mailto:${SHUBHAM_PROFILE.email}`}
-                className="flex items-center gap-3 bg-[#0d131f] border border-emerald-900/60 p-4 rounded-lg text-slate-200 hover:border-amber-500/60 transition-colors group"
-              >
-                <div className="p-2.5 rounded bg-emerald-950 text-emerald-400 group-hover:text-amber-400">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs">Email Address</p>
-                  <p className="font-semibold text-emerald-300 group-hover:text-amber-300">{SHUBHAM_PROFILE.email}</p>
-                </div>
-              </a>
+              <div className="flex items-center justify-between bg-[#0d131f] border border-emerald-900/60 p-4 rounded-lg text-slate-200">
+                <a
+                  href={`mailto:${SHUBHAM_PROFILE.email}`}
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="p-2.5 rounded bg-emerald-950 text-emerald-400 group-hover:text-amber-400 transition-colors">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-slate-400 text-xs">Email Address</p>
+                    <p className="font-semibold text-emerald-300 group-hover:text-amber-300 transition-colors">
+                      {SHUBHAM_PROFILE.email}
+                    </p>
+                  </div>
+                </a>
+                <button
+                  onClick={handleCopyEmail}
+                  className="p-2 rounded bg-slate-900 border border-emerald-800 text-slate-300 hover:text-amber-400 text-xs flex items-center gap-1 transition-colors"
+                  title="Copy Email Address"
+                >
+                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
 
               <a
                 href={`tel:${SHUBHAM_PROFILE.phone}`}
@@ -112,29 +143,38 @@ export const ContactSection: React.FC = () => {
             <div className="bg-[#0d131f] border-2 border-emerald-500/40 rounded-xl p-6 sm:p-8 shadow-2xl space-y-5 font-mono relative backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-emerald-950 pb-3">
                 <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold">
-                  <Terminal className="w-4 h-4 text-amber-400" /> DISPATCH_MESSAGE // CLI_FORM
+                  <Terminal className="w-4 h-4 text-amber-400" /> DISPATCH_MESSAGE // CLI_MAIL_CLIENT
                 </div>
-                <span className="text-xs text-slate-400">STATUS: ONLINE</span>
+                <span className="text-xs text-slate-400">STATUS: READY</span>
               </div>
 
               {submitted ? (
-                <div className="py-12 text-center space-y-3">
+                <div className="py-10 text-center space-y-4">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500 flex items-center justify-center mx-auto">
                     <Sparkles className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-100 font-sans">Message Dispatched!</h3>
-                  <p className="text-sm text-slate-300 max-w-md mx-auto">
-                    Thank you <span className="text-amber-400 font-bold">{formData.name}</span>! Your message has been sent to Shubham. He will respond back via email.
+                  <h3 className="text-xl font-bold text-slate-100 font-sans">Email Transmitted!</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                    Opening your default email client to send directly to <span className="text-amber-400 font-bold">{SHUBHAM_PROFILE.email}</span> from <span className="text-emerald-400 font-bold">{formData.email}</span>.
                   </p>
-                  <button
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ name: '', email: '', message: '' });
-                    }}
-                    className="mt-4 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-2 rounded hover:bg-emerald-400 transition-colors"
-                  >
-                    Send Another Message
-                  </button>
+
+                  <div className="flex flex-wrap gap-2 justify-center pt-2">
+                    <a
+                      href={`mailto:${SHUBHAM_PROFILE.email}?subject=${encodeURIComponent(`Portfolio Inquiry from ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`}
+                      className="bg-amber-500 text-slate-950 font-bold text-xs px-4 py-2 rounded hover:bg-amber-400 transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <Mail className="w-3.5 h-3.5" /> Launch Mail App Again
+                    </a>
+                    <button
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormData({ name: '', email: '', message: '' });
+                      }}
+                      className="bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs px-4 py-2 rounded hover:bg-emerald-900 transition-colors"
+                    >
+                      New Message
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 text-xs">
@@ -178,7 +218,7 @@ export const ContactSection: React.FC = () => {
                     type="submit"
                     className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded text-xs flex items-center justify-center gap-2 transition-colors shadow-lg"
                   >
-                    <Send className="w-4 h-4" /> TRANSMIT MESSAGE TO SHUBHAM
+                    <Send className="w-4 h-4" /> TRANSMIT MESSAGE DIRECTLY TO SHUBHAM
                   </button>
                 </form>
               )}

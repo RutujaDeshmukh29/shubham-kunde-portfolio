@@ -18,11 +18,54 @@ class SoundEffectsManager {
 
   public toggleMute(): boolean {
     this.isMuted = !this.isMuted;
+    this.playToggleSound(this.isMuted);
     return this.isMuted;
   }
 
   public getMuted(): boolean {
     return this.isMuted;
+  }
+
+  public playToggleSound(nowMuted: boolean) {
+    try {
+      this.initCtx();
+      if (!this.ctx) return;
+
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+
+      if (!nowMuted) {
+        // High cyber chime tone when UNMUTING (Audio ON)
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, this.ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.12); // A5
+
+        gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.12);
+      } else {
+        // Low tone when MUTING (Audio OFF)
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, this.ctx.currentTime + 0.1);
+
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.1);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.1);
+      }
+    } catch {
+      // Ignore browser autoplay restriction errors
+    }
   }
 
   public playKeyClick() {
@@ -47,7 +90,7 @@ class SoundEffectsManager {
       osc.start();
       osc.stop(this.ctx.currentTime + 0.03);
     } catch {
-      // Ignore audio errors if audio context blocked by browser policy
+      // Ignore
     }
   }
 
