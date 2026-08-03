@@ -2,6 +2,15 @@
 
 import React, { useEffect, useRef } from 'react';
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  color: string;
+}
+
 export const MatrixBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -15,14 +24,23 @@ export const MatrixBackground: React.FC = () => {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Matrix characters
-    const chars = '01SHUBHAMKUNDEMACHINELEARNINGPYTHONCYBERSECURITY1001010101';
-    const charArray = chars.split('');
-    const fontSize = 14;
-    const columns = Math.floor(width / fontSize);
-    const drops: number[] = new Array(columns).fill(1);
+    // Create smooth floating particles
+    const particleCount = 45;
+    const particles: Particle[] = [];
+    const colors = ['rgba(16, 185, 129, 0.4)', 'rgba(245, 158, 11, 0.35)', 'rgba(6, 182, 212, 0.3)'];
 
-    // Mouse interactive coordinates
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 2 + 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      });
+    }
+
+    // Mouse coordinates
     let mouseX = -1000;
     let mouseY = -1000;
 
@@ -41,69 +59,54 @@ export const MatrixBackground: React.FC = () => {
     window.addEventListener('mousemove', handleMouseMove);
 
     const render = () => {
-      // Dark trail background sweep
-      ctx.fillStyle = 'rgba(9, 13, 22, 0.12)';
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-      // Render Matrix characters rain
-      ctx.font = `${fontSize}px "Fira Code", monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const char = charArray[Math.floor(Math.random() * charArray.length)];
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
-
-        // Check distance to mouse for amber hover glow
-        const dx = x - mouseX;
-        const dy = y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 120) {
-          ctx.fillStyle = '#f59e0b'; // Glowing Amber near mouse
-        } else if (Math.random() > 0.95) {
-          ctx.fillStyle = '#ffffff'; // Bright white head
-        } else {
-          ctx.fillStyle = '#10b981'; // Emerald matrix green
-        }
-
-        ctx.fillText(char, x, y);
-
-        if (y > height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-
-      // Render subtle Matrix dot grid overlay
-      const gridGap = 40;
+      // Render smooth interactive dot grid
+      const gridGap = 45;
       for (let x = 0; x < width; x += gridGap) {
         for (let y = 0; y < height; y += gridGap) {
           const dx = x - mouseX;
           const dy = y - mouseY;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 150) {
-            const alpha = 1 - dist / 150;
-            ctx.fillStyle = `rgba(245, 158, 11, ${alpha * 0.8})`;
+          if (dist < 140) {
+            const alpha = (1 - dist / 140);
+            ctx.fillStyle = `rgba(245, 158, 11, ${alpha * 0.7})`;
             ctx.beginPath();
-            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.arc(x, y, 2.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Connect nearby grid dots to mouse
-            ctx.strokeStyle = `rgba(16, 185, 129, ${alpha * 0.4})`;
-            ctx.lineWidth = 1;
+            // Connect nearby grid nodes to mouse cursor smoothly
+            ctx.strokeStyle = `rgba(16, 185, 129, ${alpha * 0.3})`;
+            ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(x, y);
             ctx.lineTo(mouseX, mouseY);
             ctx.stroke();
           } else {
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
             ctx.beginPath();
             ctx.arc(x, y, 1, 0, Math.PI * 2);
             ctx.fill();
           }
         }
       }
+
+      // Update and render smooth floating particles
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
       animationFrameId = requestAnimationFrame(render);
     };
@@ -118,9 +121,16 @@ export const MatrixBackground: React.FC = () => {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-45"
-    />
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {/* Soft Ambient Glowing Orbs */}
+      <div className="absolute top-1/4 left-1/6 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl opacity-60 animate-pulse"></div>
+      <div className="absolute bottom-1/3 right-1/6 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl opacity-50 animate-pulse"></div>
+
+      {/* Interactive Mesh Canvas */}
+      <canvas
+        ref={canvasRef}
+        className="w-full h-full opacity-60"
+      />
+    </div>
   );
 };
