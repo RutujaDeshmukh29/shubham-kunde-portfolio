@@ -187,13 +187,6 @@ export const ContactSection: React.FC = () => {
                     Your message from <span className="text-emerald-400 font-bold">{formData.email}</span> has been transmitted directly to <span className="text-amber-400 font-bold">{SHUBHAM_PROFILE.email}</span>.
                   </p>
 
-                  <div className="bg-amber-950/40 border border-amber-800/40 p-3 rounded text-left text-[11px] text-amber-300 max-w-md mx-auto space-y-1">
-                    <p className="font-bold">📩 Note for Shubham:</p>
-                    <p className="text-slate-300">
-                      If this is the first submission, check your Gmail inbox (<span className="text-amber-300">{SHUBHAM_PROFILE.email}</span>) for a one-time FormSubmit confirmation email and click &quot;Activate Form&quot; to authorize instant message forwarding!
-                    </p>
-                  </div>
-
                   <div className="flex flex-wrap gap-2 justify-center pt-2">
                     <button
                       onClick={() => {
