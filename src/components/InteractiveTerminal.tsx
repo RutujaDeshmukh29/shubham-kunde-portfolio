@@ -27,10 +27,12 @@ export const InteractiveTerminal: React.FC = () => {
     },
   ]);
   const [isMuted, setIsMuted] = useState(false);
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const terminalBodyRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (terminalBodyRef.current) {
+      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
+    }
   }, [history]);
 
   const handleQuickCommand = (cmd: string) => {
@@ -285,7 +287,7 @@ export const InteractiveTerminal: React.FC = () => {
       </div>
 
       {/* Terminal Content Screen */}
-      <div className="p-4 min-h-[320px] max-h-[420px] overflow-y-auto space-y-4 text-slate-200 text-sm">
+      <div ref={terminalBodyRef} className="p-4 min-h-[320px] max-h-[420px] overflow-y-auto space-y-4 text-slate-200 text-sm">
         {history.map((item) => (
           <div key={item.id} className="space-y-1.5">
             <div className="flex items-center gap-2 text-emerald-400 font-semibold">
@@ -295,7 +297,6 @@ export const InteractiveTerminal: React.FC = () => {
             <div className="pl-4">{item.output}</div>
           </div>
         ))}
-        <div ref={bottomRef} />
       </div>
 
       {/* Input Form */}
