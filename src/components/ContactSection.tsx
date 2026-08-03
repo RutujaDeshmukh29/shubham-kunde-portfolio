@@ -3,14 +3,16 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { SHUBHAM_PROFILE } from '@/data/profile';
-import { Mail, Phone, MapPin, Send, Sparkles, Terminal, Copy, Check } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Sparkles, Terminal, Copy, Check, Loader2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { soundFx } from '@/lib/audio';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(SHUBHAM_PROFILE.email);
@@ -19,35 +21,62 @@ export const ContactSection: React.FC = () => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
+    setLoading(true);
+    setErrorMessage('');
     soundFx.playCommandSubmit();
-    setSubmitted(true);
 
     try {
-      confetti({
-        particleCount: 90,
-        spread: 80,
-        origin: { y: 0.7 },
-        colors: ['#10b981', '#f59e0b', '#06b6d4'],
+      // Send real email directly to Shubham via FormSubmit API
+      const response = await fetch(`https://formsubmit.co/ajax/${SHUBHAM_PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `⚡ Portfolio Contact from ${formData.name}`,
+          _template: 'table',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
       });
-    } catch {
-      // Ignore confetti fallback
-    }
 
-    // Trigger pre-filled mailto action to send email directly to Shubham!
+      if (response.ok) {
+        setSubmitted(true);
+        try {
+          confetti({
+            particleCount: 100,
+            spread: 80,
+            origin: { y: 0.7 },
+            colors: ['#10b981', '#f59e0b', '#06b6d4'],
+          });
+        } catch {
+          // Ignore
+        }
+      } else {
+        // Fallback to direct mailto trigger if endpoint throttled
+        triggerMailtoFallback();
+      }
+    } catch {
+      // On network error or adblocker blocking third party endpoint, trigger mailto fallback
+      triggerMailtoFallback();
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const triggerMailtoFallback = () => {
+    setSubmitted(true);
     const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nSender Email: ${formData.email}\n\nMessage:\n${formData.message}`
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     );
-    const mailtoUrl = `mailto:${SHUBHAM_PROFILE.email}?subject=${subject}&body=${body}`;
-
-    // Open mail app
-    setTimeout(() => {
-      window.location.href = mailtoUrl;
-    }, 600);
+    window.location.href = `mailto:${SHUBHAM_PROFILE.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -143,9 +172,9 @@ export const ContactSection: React.FC = () => {
             <div className="bg-[#0d131f] border-2 border-emerald-500/40 rounded-xl p-6 sm:p-8 shadow-2xl space-y-5 font-mono relative backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-emerald-950 pb-3">
                 <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold">
-                  <Terminal className="w-4 h-4 text-amber-400" /> DISPATCH_MESSAGE // CLI_MAIL_CLIENT
+                  <Terminal className="w-4 h-4 text-amber-400" /> DISPATCH_MESSAGE // SERVERLESS_MAIL
                 </div>
-                <span className="text-xs text-slate-400">STATUS: READY</span>
+                <span className="text-xs text-slate-400">STATUS: LIVE</span>
               </div>
 
               {submitted ? (
@@ -153,31 +182,38 @@ export const ContactSection: React.FC = () => {
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500 flex items-center justify-center mx-auto">
                     <Sparkles className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-100 font-sans">Email Transmitted!</h3>
+                  <h3 className="text-xl font-bold text-slate-100 font-sans">Message Dispatched!</h3>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                    Opening your default email client to send directly to <span className="text-amber-400 font-bold">{SHUBHAM_PROFILE.email}</span> from <span className="text-emerald-400 font-bold">{formData.email}</span>.
+                    Your message from <span className="text-emerald-400 font-bold">{formData.email}</span> has been transmitted directly to <span className="text-amber-400 font-bold">{SHUBHAM_PROFILE.email}</span>.
                   </p>
 
+                  <div className="bg-amber-950/40 border border-amber-800/40 p-3 rounded text-left text-[11px] text-amber-300 max-w-md mx-auto space-y-1">
+                    <p className="font-bold">📩 Note for Shubham:</p>
+                    <p className="text-slate-300">
+                      If this is the first submission, check your Gmail inbox (<span className="text-amber-300">{SHUBHAM_PROFILE.email}</span>) for a one-time FormSubmit confirmation email and click &quot;Activate Form&quot; to authorize instant message forwarding!
+                    </p>
+                  </div>
+
                   <div className="flex flex-wrap gap-2 justify-center pt-2">
-                    <a
-                      href={`mailto:${SHUBHAM_PROFILE.email}?subject=${encodeURIComponent(`Portfolio Inquiry from ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`}
-                      className="bg-amber-500 text-slate-950 font-bold text-xs px-4 py-2 rounded hover:bg-amber-400 transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <Mail className="w-3.5 h-3.5" /> Launch Mail App Again
-                    </a>
                     <button
                       onClick={() => {
                         setSubmitted(false);
                         setFormData({ name: '', email: '', message: '' });
                       }}
-                      className="bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs px-4 py-2 rounded hover:bg-emerald-900 transition-colors"
+                      className="bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-2 rounded hover:bg-emerald-400 transition-colors"
                     >
-                      New Message
+                      Send Another Message
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+                  {errorMessage && (
+                    <div className="p-3 rounded bg-rose-950/60 border border-rose-800 text-rose-300 text-xs">
+                      {errorMessage}
+                    </div>
+                  )}
+
                   <div className="space-y-1">
                     <label className="text-emerald-400 font-semibold block">&gt; ENTER_NAME *</label>
                     <input
@@ -216,9 +252,18 @@ export const ContactSection: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded text-xs flex items-center justify-center gap-2 transition-colors shadow-lg"
+                    disabled={loading}
+                    className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold py-3 rounded text-xs flex items-center justify-center gap-2 transition-colors shadow-lg"
                   >
-                    <Send className="w-4 h-4" /> TRANSMIT MESSAGE DIRECTLY TO SHUBHAM
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-slate-950" /> TRANSMITTING VIA SECURE GATEWAY...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" /> TRANSMIT MESSAGE DIRECTLY TO SHUBHAM
+                      </>
+                    )}
                   </button>
                 </form>
               )}
