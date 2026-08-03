@@ -1,8 +1,8 @@
 # ⚡ Shubham Kunde — Developer & AI Terminal Portfolio
 
-🌐 **Live Website**: [https://shubham-kunde-portfolio.vercel.app/](https://shubham-kunde-portfolio.vercel.app/)
+🌐 [**Live Website**](https://shubham-kunde-portfolio.vercel.app/)
 
-[![Live Deployment](https://img.shields.io/badge/Live_Deployment-shubham--kunde--portfolio.vercel.app-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://shubham-kunde-portfolio.vercel.app/)
+[![Live Deployment](https://img.shields.io/badge/Live_Deployment-Visit_Portfolio-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://shubham-kunde-portfolio.vercel.app/)
 
 > **High-performance Developer, AI & Cyber Security Terminal Portfolio** built with **Next.js 15**, **Tailwind CSS**, **Framer Motion**, and **Web Audio API**. Designed with a futuristic Hacker Workstation aesthetic featuring an interactive CLI Terminal, real-time Matrix Rain canvas, Bento Grid layouts, and direct serverless mail dispatch.
 
