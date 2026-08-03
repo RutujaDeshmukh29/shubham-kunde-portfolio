@@ -1,6 +1,5 @@
 # ⚡ Shubham Kunde — Developer & AI Terminal Portfolio
 
-🌐 [**Live Website**](https://shubham-kunde-portfolio.vercel.app/)
 
 [![Live Deployment](https://img.shields.io/badge/Live_Deployment-Visit_Portfolio-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://shubham-kunde-portfolio.vercel.app/)
 
