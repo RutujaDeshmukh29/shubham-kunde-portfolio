@@ -5,6 +5,7 @@ import { MatrixBackground } from '@/components/MatrixBackground';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { TechMarquee } from '@/components/TechMarquee';
+import { Services } from '@/components/Services';
 import { ResearchPaperCard } from '@/components/ResearchPaperCard';
 import { SkillsBento } from '@/components/SkillsBento';
 import { ProjectsBento } from '@/components/ProjectsBento';
@@ -16,7 +17,7 @@ import { Footer } from '@/components/Footer';
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-[#090d16] text-slate-100 selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden">
-      {/* Dynamic Matrix Rain Canvas */}
+      {/* Ambient Grid & Particle Canvas */}
       <MatrixBackground />
 
       {/* Main Layout Stack */}
@@ -25,9 +26,10 @@ export default function Home() {
         <main>
           <Hero />
           <TechMarquee />
-          <ResearchPaperCard />
+          <Services />
           <SkillsBento />
           <ProjectsBento />
+          <ResearchPaperCard />
           <ExperienceTimeline />
           <CertificationsGrid />
           <ContactSection />

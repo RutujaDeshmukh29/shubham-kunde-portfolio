@@ -1,8 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SHUBHAM_PROFILE } from '@/data/profile';
-import { Cpu, Code2, Database, ShieldCheck, Check } from 'lucide-react';
+import { SHUBHAM_PROFILE, SkillLevel } from '@/data/profile';
+import { Cpu, Code2, Database, ShieldCheck } from 'lucide-react';
+
+const LEVEL_BADGE_STYLES: Record<SkillLevel, string> = {
+  Strong: 'bg-emerald-950/90 text-emerald-300 border-emerald-600/60',
+  Working: 'bg-amber-950/70 text-amber-300 border-amber-700/60',
+  Familiar: 'bg-slate-900 text-slate-300 border-slate-700',
+};
 
 export const SkillsBento: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('All');
@@ -28,13 +34,13 @@ export const SkillsBento: React.FC = () => {
   return (
     <section id="skills" className="py-16 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold mb-2">
-              <Cpu className="w-4 h-4" /> TECHNICAL MATRIX
+              <Cpu className="w-4 h-4" /> SKILLS
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 font-sans tracking-tight">
-              Skills & Engineering Expertise
+              Skills & Engineering Stack
             </h2>
           </div>
 
@@ -56,6 +62,25 @@ export const SkillsBento: React.FC = () => {
           </div>
         </div>
 
+        {/* Short Proficiency Legend */}
+        <div className="mb-8 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
+          <span className="text-slate-300 font-semibold">Proficiency Legend:</span>
+          <span className={`px-2 py-0.5 rounded border ${LEVEL_BADGE_STYLES.Strong}`}>
+            Strong
+          </span>
+          <span>Production & project-ready</span>
+          <span className="text-slate-600">·</span>
+          <span className={`px-2 py-0.5 rounded border ${LEVEL_BADGE_STYLES.Working}`}>
+            Working
+          </span>
+          <span>Hands-on internship & coursework use</span>
+          <span className="text-slate-600">·</span>
+          <span className={`px-2 py-0.5 rounded border ${LEVEL_BADGE_STYLES.Familiar}`}>
+            Familiar
+          </span>
+          <span>Foundational knowledge</span>
+        </div>
+
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredCategories.map((cat, idx) => (
@@ -71,54 +96,30 @@ export const SkillsBento: React.FC = () => {
                   <h3 className="text-lg font-bold text-slate-100 font-sans">{cat.title}</h3>
                 </div>
                 <span className="text-xs font-mono text-emerald-400 font-semibold">
-                  {cat.skills.length} Competencies
+                  {cat.skills.length} Skills
                 </span>
               </div>
 
-              {/* Skills Progress items */}
-              <div className="space-y-3 font-mono">
+              {/* Skills Grouped Badges (No percentages or progress bars) */}
+              <div className="space-y-2.5 font-mono">
                 {cat.skills.map((s, sIdx) => (
-                  <div key={sIdx} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-200 font-semibold flex items-center gap-1.5">
-                        <span className="text-emerald-400">&gt;</span> {s.name}
-                        {s.tag && (
-                          <span className="bg-amber-950/60 text-amber-300 border border-amber-800/40 text-[10px] px-1.5 py-0.2 rounded font-normal">
-                            {s.tag}
-                          </span>
-                        )}
-                      </span>
-                      <span className="text-slate-400">{s.level}%</span>
-                    </div>
-
-                    <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-emerald-950">
-                      <div
-                        className="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full transition-all duration-500"
-                        style={{ width: `${s.level}%` }}
-                      ></div>
-                    </div>
+                  <div
+                    key={sIdx}
+                    className="flex items-center justify-between py-1.5 px-2.5 rounded bg-[#090d16]/70 border border-emerald-950/80 text-xs"
+                  >
+                    <span className="text-slate-200 font-semibold flex items-center gap-1.5">
+                      <span className="text-emerald-400">&gt;</span> {s.name}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${LEVEL_BADGE_STYLES[s.level]}`}
+                    >
+                      {s.level}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Soft Skills Banner */}
-        <div className="mt-8 bg-[#090d16] border border-amber-500/30 p-5 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-xs">
-          <span className="text-amber-400 font-bold flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-400" /> CORE PROFESSIONAL ATTRIBUTES:
-          </span>
-          <div className="flex flex-wrap gap-2 justify-center">
-            {SHUBHAM_PROFILE.softSkills.map((sk, idx) => (
-              <span
-                key={idx}
-                className="bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 px-3 py-1 rounded"
-              >
-                ✓ {sk}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>

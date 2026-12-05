@@ -13,13 +13,13 @@ export const ResearchPaperCard: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 border border-amber-500/50 text-amber-400 font-mono text-xs font-bold">
-            <Award className="w-4 h-4" /> PUBLISHED RESEARCH AUTHOR
+            <Award className="w-4 h-4" /> PUBLISHED RESEARCH CO-AUTHOR
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 font-sans tracking-tight">
-            International Research Paper Publication
+            Research Paper Publication
           </h2>
           <p className="text-sm font-mono text-slate-400">
-            Co-authored and published AI robotics research paper in IJARCCE Journal.
+            Co-author of a published research paper on robotics in the IJARCCE journal.
           </p>
         </div>
 
@@ -34,13 +34,13 @@ export const ResearchPaperCard: React.FC = () => {
                   IJARCCE JOURNAL
                 </span>
                 <span className="bg-emerald-950 text-emerald-400 border border-emerald-800 px-2.5 py-1 rounded text-xs font-mono">
-                  AI & IoT Robotics
+                  Robotics & IoT
                 </span>
-                <span className="text-xs font-mono text-slate-400">Published Peer-Reviewed Paper</span>
+                <span className="text-xs font-mono text-slate-400">Published Paper (IJARCCE)</span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-100 font-sans">
-                AgroBot — AI-Powered Smart Robotic Lawn Mower
+                AgroBot — Smart Robotic Lawn Mower
               </h3>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { SHUBHAM_PROFILE } from '@/data/profile';
-import { Mail, Phone, MapPin, Send, Sparkles, Terminal, Copy, Check, Loader2 } from 'lucide-react';
+import { Mail, MapPin, Send, Sparkles, Terminal, Copy, Check, Loader2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { soundFx } from '@/lib/audio';
 
@@ -86,15 +86,15 @@ export const ContactSection: React.FC = () => {
           {/* Left Direct Info */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold">
-              <Mail className="w-4 h-4" /> DIRECT INTERFACE
+              <Mail className="w-4 h-4" /> CONTACT
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 font-sans tracking-tight">
-              Get in Touch with Shubham
+              Start a Project with Shubham
             </h2>
 
             <p className="text-slate-300 text-sm leading-relaxed font-sans">
-              Looking for an enthusiastic AI/ML Developer, Data Specialist, or Cyber Security Practitioner? Let&apos;s build innovative solutions together!
+              Have a data, automation or web app project? Tell me what you need and I&apos;ll reply within 1–2 days.
             </p>
 
             <div className="space-y-4 font-mono text-xs sm:text-sm">
@@ -121,19 +121,6 @@ export const ContactSection: React.FC = () => {
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
-
-              <a
-                href={`tel:${SHUBHAM_PROFILE.phone}`}
-                className="flex items-center gap-3 bg-[#0d131f] border border-emerald-900/60 p-4 rounded-lg text-slate-200 hover:border-emerald-500/60 transition-colors group"
-              >
-                <div className="p-2.5 rounded bg-emerald-950 text-emerald-400 group-hover:text-amber-400">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs">Phone / WhatsApp</p>
-                  <p className="font-semibold text-emerald-300">{SHUBHAM_PROFILE.phone}</p>
-                </div>
-              </a>
 
               <div className="flex items-center gap-3 bg-[#0d131f] border border-emerald-900/60 p-4 rounded-lg text-slate-200">
                 <div className="p-2.5 rounded bg-emerald-950 text-amber-400">
@@ -172,9 +159,9 @@ export const ContactSection: React.FC = () => {
             <div className="bg-[#0d131f] border-2 border-emerald-500/40 rounded-xl p-6 sm:p-8 shadow-2xl space-y-5 font-mono relative backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-emerald-950 pb-3">
                 <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold">
-                  <Terminal className="w-4 h-4 text-amber-400" /> DISPATCH_MESSAGE // SERVERLESS_MAIL
+                  <Terminal className="w-4 h-4 text-amber-400" /> PROJECT INQUIRY FORM
                 </div>
-                <span className="text-xs text-slate-400">STATUS: LIVE</span>
+                <span className="text-xs text-emerald-400">REPLY WITHIN 1–2 DAYS</span>
               </div>
 
               {submitted ? (

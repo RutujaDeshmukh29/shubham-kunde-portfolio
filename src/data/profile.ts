@@ -4,7 +4,7 @@ export interface Project {
   subtitle: string;
   description: string;
   longDescription: string;
-  category: 'AI / Hardware' | 'Web App' | 'Full Stack';
+  category: 'Hardware / Robotics' | 'Web App' | 'Full Stack';
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
@@ -14,10 +14,20 @@ export interface Project {
   highlights: string[];
 }
 
+export type SkillLevel = 'Strong' | 'Working' | 'Familiar';
+
 export interface SkillCategory {
   title: string;
   iconName: string;
-  skills: { name: string; level: number; tag?: string }[];
+  skills: { name: string; level: SkillLevel }[];
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  iconName: 'BarChart3' | 'Terminal' | 'Globe' | 'Flame';
+  deliverable: string;
 }
 
 export interface Experience {
@@ -49,12 +59,13 @@ export interface Certification {
 }
 
 export const SHUBHAM_PROFILE = {
-  name: "Shubham Kunde",
+  name: "Shubham D. Kunde",
   handle: "shubham_kunde",
-  title: "AI & ML Developer | Python & Cyber Security Practitioner",
-  tagline: "Building intelligent machine learning systems, secure software applications, and IoT robotics.",
-  bio: "Highly motivated AI & Machine Learning student at K. K. Wagh Polytechnic Nashik with strong foundational expertise in Python, Data Analysis, Machine Learning, Cyber Security, and Web Architecture. Author of a published international research paper on AI-driven robotics.",
-  location: "Nashik, Maharashtra, India",
+  title: "Freelance Python, Automation & Web App Developer",
+  tagline: "Python automation, data dashboards, and Django and Firebase apps for small businesses.",
+  bio: "I'm Shubham D. Kunde. I build Python automation, data dashboards, and Django and Firebase apps for small businesses. Co-author of a published research paper on AI-driven robotics. Open for freelance projects.",
+  academicSummary: "B.Tech CSE student | Diploma in AI/ML",
+  location: "Navi Mumbai, Maharashtra, India",
   email: "shubhamkunde48@gmail.com",
   phone: "+91-9022349472",
   github: "https://github.com/skpatil9022",
@@ -66,11 +77,45 @@ export const SHUBHAM_PROFILE = {
   agrobotGithub: "https://github.com/RutujaDeshmukh29/AI-Powered-Smart-Robotic-Lawn-Mower",
 
   stats: [
-    { label: "AI/ML Diploma Aggregate", value: "87.35%" },
-    { label: "SSC Board Percentage", value: "91.40%" },
-    { label: "Industry Internships", value: "2 Completed" },
-    { label: "Published Research Paper", value: "1 (IJARCCE)" },
+    { label: "Projects", value: "3" },
+    { label: "Internships", value: "2" },
+    { label: "Published Paper", value: "1" },
   ],
+
+  services: [
+    {
+      id: "dashboards",
+      title: "Data cleaning and dashboards",
+      description:
+        "Clean messy spreadsheets and databases, then build clear Power BI or Python dashboards.",
+      iconName: "BarChart3",
+      deliverable: "Power BI / Python",
+    },
+    {
+      id: "automation",
+      title: "Python automation",
+      description:
+        "Scripts that automate repetitive work such as reports, file handling and data entry.",
+      iconName: "Terminal",
+      deliverable: "Python Scripts",
+    },
+    {
+      id: "django",
+      title: "Django web apps",
+      description:
+        "Business websites and web apps with user login, database and admin panel.",
+      iconName: "Globe",
+      deliverable: "Django + SQL",
+    },
+    {
+      id: "firebase",
+      title: "Firebase apps",
+      description:
+        "Real-time apps with Firebase for sync and notifications.",
+      iconName: "Flame",
+      deliverable: "Real-Time Sync",
+    },
+  ] as ServiceItem[],
 
   experiences: [
     {
@@ -78,12 +123,12 @@ export const SHUBHAM_PROFILE = {
       company: "Bitspark Technologies Pvt. Ltd.",
       role: "Machine Learning & Data Analysis Intern",
       location: "Nashik, Maharashtra",
-      period: "Internship",
-      badge: "AI / ML & Analytics",
+      period: "June 2025 – August 2025 (3 months)",
+      badge: "ML & Data Dashboards",
       description: [
         "Developed and trained predictive machine learning models using Python and standard scientific computing libraries.",
-        "Analyzed, preprocessed, and cleaned large datasets using Pandas and NumPy to optimize data pipelines for model intake.",
-        "Created interactive performance metrics dashboards in Power BI for clear stakeholder decision-making and reporting.",
+        "Analyzed, preprocessed, and cleaned large datasets using Pandas and NumPy to prepare reliable inputs for reporting and models.",
+        "Created interactive performance metrics dashboards in Power BI for clear stakeholder reporting.",
       ],
       technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Power BI", "Scikit-Learn"],
     },
@@ -92,12 +137,12 @@ export const SHUBHAM_PROFILE = {
       company: "Cyber Sanskar Pvt. Ltd.",
       role: "Cyber Security & System Assessment Intern",
       location: "Nashik, Maharashtra",
-      period: "Internship",
+      period: "June 2025 – August 2025 (3 months)",
       badge: "Cyber Security",
       description: [
-        "Conducted basic vulnerability assessments and manual system penetration testing to identify unauthorized entry points.",
-        "Researched secure coding guidelines and network configuration standards to assist in developing mitigation strategies.",
-        "Documented potential security weaknesses and mitigation protocols for internal security audits.",
+        "Conducted basic vulnerability assessments and manual system testing to identify potential security weaknesses and unauthorized access points.",
+        "Researched secure coding guidelines and network configuration standards to assist the team in developing mitigation strategies.",
+        "Documented security findings and mitigation steps for internal reviews.",
       ],
       technologies: ["Cyber Security", "Vulnerability Assessment", "Network Testing", "Secure Coding", "Linux"],
     },
@@ -105,14 +150,24 @@ export const SHUBHAM_PROFILE = {
 
   education: [
     {
+      degree: "B.Tech CSE (IoT & Cyber Security incl. Blockchain)",
+      institution: "Smt. Indira Gandhi College of Engineering",
+      location: "Navi Mumbai, Maharashtra",
+      period: "Aug 2026 – Jun 2029",
+      score: "Pursuing",
+      highlights: [
+        "Focusing on IoT systems, network security, and full-stack software engineering.",
+      ],
+    },
+    {
       degree: "Diploma in Artificial Intelligence & Machine Learning",
       institution: "K. K. Wagh Polytechnic, Nashik",
       location: "Nashik, Maharashtra",
       period: "July 2023 – May 2026",
-      score: "Aggregate: 87.35%",
+      score: "Aggregate: 87.71%",
       highlights: [
         "Specialized in Python, Machine Learning Algorithms, Data Structures, and Software Engineering.",
-        "Lead author & developer on AgroBot AI-Powered Hardware & Robotics Capstone Project.",
+        "Co-author and developer on AgroBot (capstone and published paper).",
       ],
     },
     {
@@ -121,7 +176,7 @@ export const SHUBHAM_PROFILE = {
       location: "Niphad, Nashik",
       period: "Jun 2022 – March 2023",
       score: "Percentage: 91.40%",
-      highlights: ["Academic excellence with top rank in Mathematics & Science foundational courses."],
+      highlights: ["Strong academic foundation in Mathematics and Science."],
     },
   ] as Education[],
 
@@ -156,45 +211,51 @@ export const SHUBHAM_PROFILE = {
   projects: [
     {
       id: "agrobot",
-      title: "AgroBot — AI-Powered Smart Robotic Lawn Mower",
-      subtitle: "Published Research Project (IJARCCE Journal)",
-      description: "Semi-automated AI robotic lawn mower combining mobile application control, hardware embedded sensors, and real-time obstacle processing.",
-      longDescription: "AgroBot is an intelligent, hardware-software integrated robotic mower engineered for automated agricultural and lawn maintenance. Built using an Android Studio mobile control application, Python backend processing, C microcontrollers, and Firebase real-time database synchronization. The team published an international research paper in IJARCCE.",
-      category: "AI / Hardware",
-      techStack: ["Android Studio", "Python", "C Programming", "Firebase", "IoT Hardware"],
+      title: "AgroBot — Smart Robotic Lawn Mower",
+      subtitle: "Published Paper (IJARCCE)",
+      description:
+        "AgroBot is a semi-automated robotic lawn mower built as a team project. It combines an Android app for control, Python and C code on the microcontroller side, and Firebase for real-time data sync with the sensors. Our team published the work in the IJARCCE journal.",
+      longDescription:
+        "AgroBot is a semi-automated robotic lawn mower built as a team project (Raspberry Pi 4, ROS, Pixhawk, LiDAR, YOLOv5 weed detection, Android app with Firebase, tested on a 500 m² field). It combines an Android app for control, Python and C code on the microcontroller side, and Firebase for real-time data sync with the sensors. Our team published the work in the IJARCCE journal.",
+      category: "Hardware / Robotics",
+      techStack: ["Android Studio", "Python", "C", "Firebase", "Raspberry Pi 4 / ROS"],
       githubUrl: "https://github.com/RutujaDeshmukh29/AI-Powered-Smart-Robotic-Lawn-Mower",
       paperUrl: "https://ijarcce.com/papers/agrobot-ai-powered-smart-robotic-lawn-mower/",
       paperPdfUrl: "/Paper Presentation.pdf",
       featured: true,
       highlights: [
-        "Published research paper in IJARCCE journal",
-        "Mobile App controlled via Android Studio interface",
-        "Real-time Firebase data sync & sensor telemetry",
-        "Embedded Python & C hardware controller integration",
+        "Published paper in IJARCCE journal (co-author)",
+        "Android app control with Firebase real-time sensor sync",
+        "Python and C microcontroller-side integration",
+        "500 m² field test with LiDAR & YOLOv5 weed detection",
       ],
     },
     {
       id: "ecommerce",
       title: "Django E-Commerce Platform",
       subtitle: "Full-Stack Web Store",
-      description: "Scalable e-commerce web application featuring user authentication, product catalog, cart management, and order processing.",
-      longDescription: "A full-featured web store built with Django backend architecture and HTML5/CSS3 interface. Features database model relationships, secure user auth, session management, and responsive product filtering.",
+      description:
+        "E-commerce web application built with Django featuring user authentication, product catalog, cart management, and order processing.",
+      longDescription:
+        "A web store built with Django backend architecture and HTML5/CSS3 interface. Features database model relationships, user authentication, session management, and product filtering.",
       category: "Web App",
       techStack: ["Django", "Python", "HTML5", "CSS3", "SQLite / MySQL"],
       githubUrl: "https://github.com/skpatil9022",
       featured: true,
       highlights: [
         "Django MVC pattern architecture",
-        "Secure user registration & login sessions",
-        "Interactive shopping cart & checkout simulation",
+        "User registration, login sessions & admin panel",
+        "Shopping cart & order flow",
       ],
     },
     {
       id: "instagram-clone",
       title: "Instagram Full-Stack Clone",
       subtitle: "Social Media Web App",
-      description: "Custom social web app simulating core Instagram features including post feeds, database schema design, and user profiles.",
-      longDescription: "A full-stack social network clone utilizing HTML/CSS front-end views powered by Python backend handlers and MySQL relational database running on a Wamp server environment.",
+      description:
+        "Custom social web app simulating core Instagram features including post feeds, relational database schema design, and user profiles.",
+      longDescription:
+        "A full-stack social network clone utilizing HTML/CSS front-end views powered by Python backend handlers and MySQL relational database running on a Wamp server environment.",
       category: "Full Stack",
       techStack: ["Python", "HTML5", "CSS3", "MySQL", "Wamp Server"],
       githubUrl: "https://github.com/skpatil9022",
@@ -202,7 +263,7 @@ export const SHUBHAM_PROFILE = {
       highlights: [
         "Relational database design in MySQL",
         "Dynamic feed loading & user profiles",
-        "Clean responsive web UI",
+        "Responsive web UI",
       ],
     },
   ] as Project[],
@@ -212,55 +273,46 @@ export const SHUBHAM_PROFILE = {
       title: "Programming Languages",
       iconName: "Code2",
       skills: [
-        { name: "Python", level: 92, tag: "Primary" },
-        { name: "C Language", level: 85 },
-        { name: "Java", level: 78 },
-        { name: "SQL / MySQL", level: 88, tag: "Database" },
-        { name: "HTML5 / CSS3", level: 90 },
-        { name: "PHP", level: 75 },
+        { name: "Python", level: "Strong" },
+        { name: "SQL / MySQL", level: "Strong" },
+        { name: "HTML / CSS", level: "Strong" },
+        { name: "C", level: "Working" },
+        { name: "Java", level: "Working" },
+        { name: "PHP", level: "Familiar" },
       ],
     },
     {
       title: "Frameworks & ML Libraries",
       iconName: "Cpu",
       skills: [
-        { name: "Django", level: 86, tag: "Backend" },
-        { name: "Pandas", level: 88, tag: "Data Analysis" },
-        { name: "NumPy", level: 86, tag: "Data Science" },
-        { name: "Matplotlib", level: 82, tag: "Visualization" },
-        { name: "Scikit-Learn", level: 80 },
+        { name: "Django", level: "Strong" },
+        { name: "Pandas", level: "Strong" },
+        { name: "NumPy", level: "Strong" },
+        { name: "Scikit-Learn", level: "Working" },
+        { name: "Matplotlib", level: "Working" },
       ],
     },
     {
       title: "Databases & Cloud",
       iconName: "Database",
       skills: [
-        { name: "MySQL", level: 90, tag: "Wamp / Server" },
-        { name: "Firebase", level: 85, tag: "Real-time" },
-        { name: "MariaDB", level: 80 },
-        { name: "Oracle DBMS", level: 78 },
-        { name: "AWS Cloud Foundations", level: 82, tag: "AWS Graduate" },
+        { name: "MySQL", level: "Strong" },
+        { name: "Firebase", level: "Working" },
+        { name: "MariaDB", level: "Familiar" },
+        { name: "Oracle", level: "Familiar" },
+        { name: "AWS Cloud Foundations", level: "Familiar" },
       ],
     },
     {
       title: "Tools & Cyber Security",
       iconName: "ShieldCheck",
       skills: [
-        { name: "Power BI", level: 85, tag: "Dashboards" },
-        { name: "VS Code", level: 95 },
-        { name: "Git & GitHub", level: 88 },
-        { name: "Android Studio", level: 80, tag: "Mobile" },
-        { name: "Vulnerability Assessment", level: 82, tag: "Security" },
-        { name: "Figma", level: 78 },
+        { name: "Power BI", level: "Working" },
+        { name: "Git / GitHub", level: "Working" },
+        { name: "Figma", level: "Familiar" },
+        { name: "Android Studio", level: "Familiar" },
+        { name: "Vulnerability Assessment", level: "Familiar" },
       ],
     },
   ] as SkillCategory[],
-
-  softSkills: [
-    "Problem Solving & Analytical Thinking",
-    "Team Collaboration & Leadership",
-    "Fast Learner & Adaptability",
-    "Time Management",
-    "Technical & Verbal Communication",
-  ],
 };

@@ -6,7 +6,7 @@ import { SHUBHAM_PROFILE } from '@/data/profile';
 import { soundFx } from '@/lib/audio';
 
 export const Navbar: React.FC = () => {
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleSound = () => {
@@ -16,6 +16,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
     { label: 'Skills', href: '#skills' },
     { label: 'Research Paper', href: '#research' },
     { label: 'Projects', href: '#projects' },
@@ -39,7 +40,7 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-6 font-mono text-xs">
+        <nav className="hidden md:flex items-center gap-5 font-mono text-xs">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -54,15 +55,15 @@ export const Navbar: React.FC = () => {
         {/* Action Controls */}
         <div className="flex items-center gap-3">
           {/* Status Indicator Pill */}
-          <div className="hidden lg:flex items-center gap-2 bg-emerald-950/60 border border-emerald-800/80 px-2.5 py-1 rounded-full text-xs font-mono">
+          <div className="hidden xl:flex items-center gap-2 bg-emerald-950/60 border border-emerald-800/80 px-2.5 py-1 rounded-full text-xs font-mono">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span className="text-emerald-300 font-semibold">AVAILABLE FOR HIRE</span>
+            <span className="text-emerald-300 font-semibold">OPEN FOR FREELANCE PROJECTS</span>
           </div>
 
-          {/* Sound Toggle with Audio FX Label */}
+          {/* Sound Toggle with Audio FX Label (default OFF) */}
           <button
             onClick={toggleSound}
-            title={isMuted ? 'Unmute Terminal Audio FX' : 'Mute Terminal Audio FX'}
+            title={isMuted ? 'Enable Terminal Audio FX' : 'Mute Terminal Audio FX'}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-slate-900 border border-emerald-900 text-slate-300 hover:text-amber-400 hover:border-amber-500/50 transition-colors font-mono text-xs"
           >
             {isMuted ? (
@@ -92,6 +93,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 rounded text-slate-300 hover:text-emerald-400"
+            aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

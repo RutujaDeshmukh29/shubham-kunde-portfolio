@@ -13,20 +13,9 @@ interface CommandOutput {
 
 export const InteractiveTerminal: React.FC = () => {
   const [input, setInput] = useState('');
-  const [history, setHistory] = useState<CommandOutput[]>([
-    {
-      id: 1,
-      command: 'shubham --init',
-      output: (
-        <div className="space-y-2 text-emerald-400 font-mono text-sm">
-          <p className="text-amber-400 font-bold">⚡ SHUBHAM KUNDE AI & CYBER TERMINAL v2.4</p>
-          <p>Type <span className="text-emerald-300 font-semibold uppercase underline cursor-pointer hover:text-amber-300" onClick={() => handleQuickCommand('help')}>help</span> to view available terminal commands.</p>
-          <p className="text-slate-400">System Ready: Diploma Student @ K. K. Wagh Polytechnic | Published AI Author</p>
-        </div>
-      ),
-    },
-  ]);
-  const [isMuted, setIsMuted] = useState(false);
+  const [showInit, setShowInit] = useState(true);
+  const [history, setHistory] = useState<CommandOutput[]>([]);
+  const [isMuted, setIsMuted] = useState(true);
   const terminalBodyRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -131,9 +120,9 @@ export const InteractiveTerminal: React.FC = () => {
         res = (
           <div className="p-3 bg-emerald-950/40 border border-emerald-500/40 rounded space-y-2 font-mono text-sm">
             <div className="flex items-center gap-2 text-amber-400 font-bold">
-              <Sparkles className="w-4 h-4" /> Published Research Paper (IJARCCE)
+              <Sparkles className="w-4 h-4" /> Published Paper (IJARCCE)
             </div>
-            <p className="text-slate-200">Title: <span className="text-emerald-300 font-semibold">AgroBot: AI-Powered Smart Robotic Lawn Mower</span></p>
+            <p className="text-slate-200">Title: <span className="text-emerald-300 font-semibold">AgroBot: Smart Robotic Lawn Mower</span></p>
             <p className="text-xs text-slate-400">Journal: International Journal of Advanced Research in Computer and Communication Engineering</p>
             <div className="flex flex-wrap gap-2 pt-1">
               <a
@@ -165,7 +154,7 @@ export const InteractiveTerminal: React.FC = () => {
             {SHUBHAM_PROFILE.experiences.map((exp, idx) => (
               <div key={idx} className="border-l-2 border-amber-500 pl-3 py-1">
                 <p className="text-emerald-300 font-bold">{exp.role} @ {exp.company}</p>
-                <p className="text-xs text-slate-400">{exp.location} | {exp.badge}</p>
+                <p className="text-xs text-slate-400">{exp.location} | {exp.period} | {exp.badge}</p>
               </div>
             ))}
           </div>
@@ -175,9 +164,9 @@ export const InteractiveTerminal: React.FC = () => {
       case 'contact':
         res = (
           <div className="space-y-1 text-sm font-mono text-emerald-300">
-            <p className="text-amber-400 font-bold">📬 Connect with Shubham:</p>
+            <p className="text-amber-400 font-bold">📬 Connect with Shubham D. Kunde:</p>
             <p>Email: <a href={`mailto:${SHUBHAM_PROFILE.email}`} className="underline text-emerald-400 hover:text-amber-300">{SHUBHAM_PROFILE.email}</a></p>
-            <p>Phone: <a href={`tel:${SHUBHAM_PROFILE.phone}`} className="underline text-emerald-400 hover:text-amber-300">{SHUBHAM_PROFILE.phone}</a></p>
+            <p>Location: {SHUBHAM_PROFILE.location}</p>
             <p>GitHub: <a href={SHUBHAM_PROFILE.github} target="_blank" rel="noreferrer" className="underline text-emerald-400 hover:text-amber-300">{SHUBHAM_PROFILE.github}</a></p>
             <p>LinkedIn: <a href={SHUBHAM_PROFILE.linkedin} target="_blank" rel="noreferrer" className="underline text-emerald-400 hover:text-amber-300">{SHUBHAM_PROFILE.linkedin}</a></p>
           </div>
@@ -204,6 +193,7 @@ export const InteractiveTerminal: React.FC = () => {
 
       case 'clear':
         soundFx.playClearSound();
+        setShowInit(false);
         setHistory([]);
         return;
 
@@ -288,6 +278,28 @@ export const InteractiveTerminal: React.FC = () => {
 
       {/* Terminal Content Screen */}
       <div ref={terminalBodyRef} className="p-4 min-h-[320px] max-h-[420px] overflow-y-auto space-y-4 text-slate-200 text-sm">
+        {showInit && (
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-emerald-400 font-semibold">
+              <span className="text-amber-400">shubham@hacker-node:~$</span>
+              <span>shubham --init</span>
+            </div>
+            <div className="pl-4 space-y-2 text-emerald-400 font-mono text-sm">
+              <p className="text-amber-400 font-bold">⚡ SHUBHAM D. KUNDE · FREELANCE &amp; AI TERMINAL</p>
+              <p>
+                Type{' '}
+                <span
+                  className="text-emerald-300 font-semibold uppercase underline cursor-pointer hover:text-amber-300"
+                  onClick={() => handleQuickCommand('help')}
+                >
+                  help
+                </span>{' '}
+                to view available terminal commands.
+              </p>
+              <p className="text-slate-400">B.Tech CSE student | Diploma in AI/ML | Published Co-author</p>
+            </div>
+          </div>
+        )}
         {history.map((item) => (
           <div key={item.id} className="space-y-1.5">
             <div className="flex items-center gap-2 text-emerald-400 font-semibold">

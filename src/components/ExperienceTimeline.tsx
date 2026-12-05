@@ -10,7 +10,7 @@ export const ExperienceTimeline: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-bold">
-            <Briefcase className="w-4 h-4" /> INDUSTRY TRACK RECORD
+            <Briefcase className="w-4 h-4" /> EXPERIENCE
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 font-sans tracking-tight">
             Work & Internship Experience
@@ -30,12 +30,15 @@ export const ExperienceTimeline: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-emerald-950">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-100 font-sans">{exp.role}</h3>
-                  <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs mt-1">
+                  <div className="flex flex-wrap items-center gap-2 text-emerald-400 font-mono text-xs mt-1">
                     <Building2 className="w-4 h-4 text-amber-400" />
                     <span className="font-semibold">{exp.company}</span>
                     <span>•</span>
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{exp.location}</span>
+                    <span>•</span>
+                    <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-slate-300">{exp.period}</span>
                   </div>
                 </div>
 

@@ -4,14 +4,14 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { SHUBHAM_PROFILE } from '@/data/profile';
 import { InteractiveTerminal } from './InteractiveTerminal';
-import { Download, Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, Briefcase } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 
 const ROLES = [
-  'AI & Machine Learning Developer',
-  'Python Data Science Practitioner',
-  'Cyber Security & Vulnerability Tester',
-  'Published Robotics Research Author',
+  'Open for Freelance Projects',
+  'Python Automation & Data Dashboards',
+  'Django & Firebase Web Apps',
+  'Research Paper Co-author (IJARCCE)',
 ];
 
 export const Hero: React.FC = () => {
@@ -26,8 +26,10 @@ export const Hero: React.FC = () => {
     if (!isDeleting && displayText === currentRole) {
       timer = setTimeout(() => setIsDeleting(true), 2000);
     } else if (isDeleting && displayText === '') {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }, 150);
     } else {
       const speed = isDeleting ? 40 : 80;
       timer = setTimeout(() => {
@@ -51,7 +53,7 @@ export const Hero: React.FC = () => {
             {/* Status Pill Tag */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-mono">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <span>SYSTEM_INITIALIZED // K.K. WAGH POLYTECHNIC</span>
+              <span>{SHUBHAM_PROFILE.academicSummary} · Open for freelance projects</span>
             </div>
 
             {/* Profile Avatar & Name */}
@@ -61,6 +63,8 @@ export const Hero: React.FC = () => {
                   src={SHUBHAM_PROFILE.photoUrl}
                   alt={SHUBHAM_PROFILE.name}
                   fill
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 144px, 160px"
+                  priority
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-emerald-500/10 pointer-events-none"></div>
@@ -91,19 +95,17 @@ export const Hero: React.FC = () => {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
               <a
-                href="#research"
+                href="#contact"
                 className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded shadow-lg shadow-amber-950/50 flex items-center gap-2 transition-transform hover:-translate-y-0.5"
               >
-                <Sparkles className="w-4 h-4 fill-slate-950" /> View Research Paper <ArrowRight className="w-3.5 h-3.5" />
+                <Briefcase className="w-4 h-4" /> Hire me for a project <ArrowRight className="w-3.5 h-3.5" />
               </a>
 
               <a
-                href={SHUBHAM_PROFILE.resumePdf}
-                target="_blank"
-                rel="noreferrer"
+                href="#services"
                 className="bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-600/60 px-4 py-2.5 rounded flex items-center gap-2 transition-all hover:border-emerald-400"
               >
-                <Download className="w-4 h-4 text-emerald-400" /> Download CV
+                <Sparkles className="w-4 h-4 text-emerald-400" /> View Services
               </a>
 
               <a
@@ -128,7 +130,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Stats Metrics Bento */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 font-mono">
+            <div className="grid grid-cols-3 gap-3 pt-4 font-mono">
               {SHUBHAM_PROFILE.stats.map((stat, idx) => (
                 <div
                   key={idx}

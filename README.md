@@ -22,7 +22,7 @@ This portfolio is engineered specifically for **Shubham Kunde** (AI & Machine Le
 - **Interactive CLI Terminal**: A split-screen hero component featuring a real-time Linux-style terminal supporting commands `help`, `bio`, `skills`, `projects`, `paper`, `exp`, `contact`, `cat resume`, `sudo`, and `clear`.
 - **Web Audio Synthesizer**: Custom retro mechanical keypress audio feedback on typing commands, with a live `AUDIO: ON` / `AUDIO: OFF` toggle button.
 - **Matrix Rain & Interactive Grid Canvas**: Real-time canvas rendering Matrix characters rain combined with an interactive dot-grid that draws glowing vector trails to cursor hover coordinates.
-- **Published Research Showcase**: Dedicated spotlight for Shubham's co-authored international research paper *"AgroBot: AI-Powered Smart Robotic Lawn Mower"* published in the **IJARCCE Journal**.
+- **Published Research Showcase**: Dedicated spotlight for Shubham's co-authored international research paper *"AgroBot: Smart Robotic Lawn Mower"* published in the **IJARCCE Journal**.
 - **Serverless Contact Form**: Direct background email delivery to `shubhamkunde48@gmail.com` via FormSubmit API with zero client-side mail app requirement.
 
 ---

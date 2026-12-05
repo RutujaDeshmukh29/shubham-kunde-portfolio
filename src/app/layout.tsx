@@ -14,22 +14,29 @@ const firaCode = Fira_Code({
   weight: ["400", "500", "600", "700"],
 });
 
+const PAGE_TITLE = "Shubham D. Kunde — Freelance Python, Automation & Web App Developer";
+const PAGE_DESCRIPTION =
+  "Shubham D. Kunde — B.Tech CSE student | Diploma in AI/ML. Freelance Python developer offering data cleaning and dashboards, Python automation, Django web apps, and Firebase apps.";
+
 export const metadata: Metadata = {
-  title: "Shubham Kunde — AI/ML Developer & Cyber Security Practitioner",
-  description: "Official developer portfolio and research publication showcase of Shubham Kunde. AI & ML Specialist, Cyber Security practitioner, and Python developer.",
+  metadataBase: new URL("https://shubham-kunde-portfolio.vercel.app"),
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: [
+    "Shubham D. Kunde",
     "Shubham Kunde",
-    "Shubham Kunde Portfolio",
-    "AI ML Developer Nashik",
-    "K K Wagh Polytechnic",
-    "AgroBot Research Paper",
-    "Cyber Security Intern",
-    "Python Developer",
+    "freelance Python developer",
+    "data cleaning and dashboards",
+    "Python automation",
+    "Django web apps",
+    "Firebase apps",
+    "B.Tech CSE Navi Mumbai",
+    "AgroBot IJARCCE",
   ],
-  authors: [{ name: "Shubham Kunde", url: "https://github.com/skpatil9022" }],
+  authors: [{ name: "Shubham D. Kunde", url: "https://github.com/skpatil9022" }],
   openGraph: {
-    title: "Shubham Kunde — AI & Cyber Security Developer",
-    description: "Interactive AI Developer Portfolio & Research Showcase for Shubham Kunde",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
     images: ["/Shubham_kunde_photo.png"],
   },
 };
